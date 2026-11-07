@@ -51,7 +51,7 @@ local FULL_HISTORY_ON_FIRST_REFRESH = true  -- true: the first refresh of a cash
 local MARKET        = "Bitpanda"
 
 WebBanking{
-  version     = 2.07,
+  version     = 2.08,
   url         = "https://web.bitpanda.com/",
   services    = {SERVICE_NAME},
   description = "Bitpanda: Fiat-Wallets, Krypto, Aktien, ETFs, ETCs, Metalle, Indizes und Cash Plus über die Bitpanda Public API"
@@ -604,9 +604,9 @@ end
 -------------------------------------------------------------------------------
 -- The portfolio's invested_amount of an index is the cost basis of its *current*
 -- constituents, which the monthly rebalancing rewrites (realised gains become new cost).
--- The capital the user actually paid is the sum of the fiat legs of index_buy and
--- index_sell operations (buys positive, sells negative); rebalancing is capital
--- neutral and skipped. The API cannot filter operations by index, so the operations
+-- The capital the user actually paid is the sum of the fiat legs that belong to the
+-- index: index_buy and index_sell operations and savings-plan executions into the
+-- index (buys positive, sells negative); rebalancing is capital neutral and skipped. The API cannot filter operations by index, so the operations
 -- are scanned once completely and afterwards only from the last considered credit
 -- timestamp on; results and that timestamp live in LocalStorage.
 local indexNets = nil   -- {[indexAssetId] = net invested in `indexNetCurrency`} for this session
@@ -642,12 +642,24 @@ local function updateIndexNets(currencySym)
   for _, op in ipairs(ops) do
     local opType = tostring(op.operation_type or "")
     local opId   = tostring(op.operation_id or "?")
-    if isIndexOperation(opType) and opType ~= "index_rebalancing" then
-      for _, tx in ipairs(op.transactions or {}) do
+    local legs   = type(op.transactions) == "table" and op.transactions or {}
+    -- Rebalancing is capital neutral; reserve operations are bookkeeping between wallets.
+    local counts = opType ~= "index_rebalancing" and string.find(opType, "_reserve", 1, true) == nil
+    -- Which index a fiat leg belongs to: index_buy/index_sell legs carry index_asset_id
+    -- themselves, savings-plan legs only on the asset leg of the same trade.
+    local indexOfTrade = {}
+    for _, tx in ipairs(legs) do
+      if tx.asset_id ~= nil and tx.index_asset_id ~= nil and type(tx.trade) == "table" and tx.trade.trade_id ~= nil then
+        indexOfTrade[tx.trade.trade_id] = tx.index_asset_id
+      end
+    end
+    for _, tx in ipairs(legs) do
+      local ts = parseIso8601(tx.credited_at)
+      if ts ~= nil and (maxTs == nil or ts > maxTs) then maxTs, maxIso = ts, tx.credited_at end
+      if counts and tx.asset_id == nil and tx.currency_id ~= nil and ts ~= nil and (untilTs == nil or ts > untilTs) then
         local idx = tx.index_asset_id
-        local ts = parseIso8601(tx.credited_at)
-        if idx ~= nil and tx.asset_id == nil and tx.currency_id ~= nil and ts ~= nil
-           and (untilTs == nil or ts > untilTs) then
+        if idx == nil and type(tx.trade) == "table" then idx = indexOfTrade[tx.trade.trade_id] end
+        if idx ~= nil then
           if tx.currency_id ~= currencyId then
             MM.printStatus("Index-Operation " .. opId .. " in fremder Währung übersprungen")
           else
@@ -663,13 +675,6 @@ local function updateIndexNets(currencySym)
             end
           end
         end
-        if ts ~= nil and (maxTs == nil or ts > maxTs) then maxTs, maxIso = ts, tx.credited_at end
-      end
-    else
-      -- the scan boundary advances over every operation, index or not
-      for _, tx in ipairs(op.transactions or {}) do
-        local ts = parseIso8601(tx.credited_at)
-        if ts ~= nil and (maxTs == nil or ts > maxTs) then maxTs, maxIso = ts, tx.credited_at end
       end
     end
   end
@@ -881,11 +886,9 @@ local function transactionsForFiat(account, ops)
   for _, op in ipairs(ops) do
     local id = operationAssetId(op)
     if id ~= nil then table.insert(ids, id) end
-    if isIndexOperation(tostring(op.operation_type or "")) then
-      -- constituents of an index operation are named in the purpose text
-      for _, tx in ipairs(op.transactions or {}) do
-        if tx.asset_id ~= nil then table.insert(ids, tx.asset_id) end
-      end
+    -- the traded asset (for an index: its constituents) is named in the purpose text
+    for _, tx in ipairs(op.transactions or {}) do
+      if tx.asset_id ~= nil then table.insert(ids, tx.asset_id) end
     end
   end
   local err = loadAssets(ids)
@@ -926,6 +929,9 @@ local function transactionsForFiat(account, ops)
             else
               name = "Index-" .. text .. ": " .. assetName(assetId)
             end
+          elseif opType == "savings_plan" and txType == "buy" and assetId ~= nil then
+            -- savings-plan execution: one buy leg per asset, for an index one per constituent
+            name = "Sparplan-Kauf: " .. assetName(assetId)
           elseif assetId ~= nil and ASSET_RELATED[txType] then
             name = text .. ": " .. assetName(assetId)
           elseif opType == "savings_plan" then

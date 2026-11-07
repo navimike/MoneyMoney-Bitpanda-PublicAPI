@@ -86,6 +86,43 @@ local function indexOps()
   }
 end
 
+local function savingsPlanOps()
+  return {
+    { operation_id = "sp-vision", operation_type = "savings_plan", transactions = {
+      { transaction_id = "sp-vision-f", currency_id = IDS.eur, asset_amount = { value = "50", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-15T08:30:42.553Z", asset_balance_after = { value = "0", currency_id = IDS.eur }, trade = { trade_id = "vision-trade", rate = "0.0376237" } },
+      { transaction_id = "sp-vision-a", asset_id = "vision-uuid", asset_amount = { value = "1315.79281084", asset_id = "vision-uuid" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-15T08:30:42.553Z", asset_balance_after = { value = "1315.79281084", asset_id = "vision-uuid" }, trade = { trade_id = "vision-trade", rate = "0.0376237" } }
+    } },
+    { operation_id = "sp-vision-dep", operation_type = "savings_plan", transactions = {
+      { transaction_id = "sp-vision-dep-tx", currency_id = IDS.eur, asset_amount = { value = "50", currency_id = IDS.eur }, transaction_type = "deposit", flow = "INCOMING", credited_at = "2026-10-15T08:30:42.306Z", asset_balance_after = { value = "50", currency_id = IDS.eur } }
+    } },
+    { operation_id = "sp-bci10", operation_type = "savings_plan", transactions = {
+      { transaction_id = "sp-a-0", asset_id = "b86c7849", asset_amount = { value = "2.68162728", asset_id = "b86c7849" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c7849" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-0", rate = "0.22374474" } },
+      { transaction_id = "sp-f-0", currency_id = IDS.eur, asset_amount = { value = "0.6", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-0", rate = "0.22374474" } },
+      { transaction_id = "sp-a-1", asset_id = "b86cb91a", asset_amount = { value = "0.00891902", asset_id = "b86cb91a" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86cb91a" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-1", rate = "669.35536674" } },
+      { transaction_id = "sp-f-1", currency_id = IDS.eur, asset_amount = { value = "5.97", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-1", rate = "669.35536674" } },
+      { transaction_id = "sp-a-2", asset_id = "b86c034b", asset_amount = { value = "0.00020684", asset_id = "b86c034b" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c034b" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-2", rate = "74452.88760000" } },
+      { transaction_id = "sp-f-2", currency_id = IDS.eur, asset_amount = { value = "15.4", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-2", rate = "74452.88760000" } },
+      { transaction_id = "sp-a-3", asset_id = "b86c113a", asset_amount = { value = "0.00649933", asset_id = "b86c113a" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c113a" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-3", rate = "2278.69388302" } },
+      { transaction_id = "sp-f-3", currency_id = IDS.eur, asset_amount = { value = "14.81", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-3", rate = "2278.69388302" } },
+      { transaction_id = "sp-a-4", asset_id = "b86da33d", asset_amount = { value = "0.03930692", asset_id = "b86da33d" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86da33d" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-4", rate = "99.47356597" } },
+      { transaction_id = "sp-f-4", currency_id = IDS.eur, asset_amount = { value = "3.91", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-4", rate = "99.47356597" } },
+      { transaction_id = "sp-a-5", asset_id = "b86c92d3", asset_amount = { value = "6.34261504", asset_id = "b86c92d3" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c92d3" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-5", rate = "0.29640771" } },
+      { transaction_id = "sp-f-5", currency_id = IDS.eur, asset_amount = { value = "1.88", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-5", rate = "0.29640771" } },
+      { transaction_id = "sp-a-6", asset_id = "b86c737a", asset_amount = { value = "2.34445883", asset_id = "b86c737a" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c737a" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-6", rate = "0.17914582" } },
+      { transaction_id = "sp-f-6", currency_id = IDS.eur, asset_amount = { value = "0.42", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-6", rate = "0.17914582" } },
+      { transaction_id = "sp-a-7", asset_id = "b86c17cb", asset_amount = { value = "4.21185486", asset_id = "b86c17cb" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c17cb" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-7", rate = "1.25123020" } },
+      { transaction_id = "sp-f-7", currency_id = IDS.eur, asset_amount = { value = "5.27", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-7", rate = "1.25123020" } },
+      { transaction_id = "sp-a-8", asset_id = "1efc5d2a", asset_amount = { value = "0.01481447", asset_id = "1efc5d2a" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "1efc5d2a" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-8", rate = "77.62676595" } },
+      { transaction_id = "sp-f-8", currency_id = IDS.eur, asset_amount = { value = "1.15", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-8", rate = "77.62676595" } },
+      { transaction_id = "sp-a-9", asset_id = "b86c81e5", asset_amount = { value = "0.04965253", asset_id = "b86c81e5" }, transaction_type = "buy", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "1", asset_id = "b86c81e5" }, index_asset_id = "bci10-uuid", trade = { trade_id = "sp-trade-9", rate = "11.88257604" } },
+      { transaction_id = "sp-f-9", currency_id = IDS.eur, asset_amount = { value = "0.59", currency_id = IDS.eur }, transaction_type = "buy", flow = "OUTGOING", credited_at = "2026-10-12T09:47:37.376Z", asset_balance_after = { value = "10", currency_id = IDS.eur }, trade = { trade_id = "sp-trade-9", rate = "11.88257604" } }
+    } },
+    { operation_id = "sp-bci10-dep", operation_type = "savings_plan", transactions = {
+      { transaction_id = "sp-bci10-dep-tx", currency_id = IDS.eur, asset_amount = { value = "50", currency_id = IDS.eur }, transaction_type = "deposit", flow = "INCOMING", credited_at = "2026-10-12T09:47:37.073Z", asset_balance_after = { value = "50", currency_id = IDS.eur } }
+    } }
+  }
+end
+
 local function fakeApi(url)
   table.insert(REQUESTS, url)
   local path, query = url:match("^https://api%.public%.bitpanda%.com/v1/([^?]*)%??(.*)$")
@@ -106,6 +143,8 @@ local function fakeApi(url)
     if SCENARIO.withBci5 then table.insert(d, { asset_id = "bci5-uuid", balance = { value = "0.026354981" },
       invested_amount = { value = "609.66", currency_id = IDS.eur }, average_buy_price = { value = "23133.20683802", currency_id = IDS.eur },
       currency_balance = { value = "774.71", currency_id = IDS.eur } }) end
+    if SCENARIO.withSavingsPlans then table.insert(d, { asset_id = "bci10-uuid", balance = { value = "0.9" },
+      invested_amount = { value = "52.10", currency_id = IDS.eur }, currency_balance = { value = "55.00", currency_id = IDS.eur } }) end
     if SCENARIO.withIndex then table.insert(d, { asset_id = IDS.bci, balance = { value = "0.026354981" },
       invested_amount = { value = "609.66", currency_id = IDS.eur }, average_buy_price = { value = "23133.20683802", currency_id = IDS.eur },
       currency_balance = { value = "774.71", currency_id = IDS.eur }, total_return = { value = "165.05", currency_id = IDS.eur } }) end
@@ -124,6 +163,11 @@ local function fakeApi(url)
       if id == IDS.bci then table.insert(out, { id = id, name = "Bitpanda Crypto Index 10", symbol = "BCI10", type = "index", group = "index" }) end
       if id == "gold-uuid" then table.insert(out, { id = id, name = "Gold", symbol = "XAU", type = "commodity", group = "metal" }) end
       if id == "bci5-uuid" then table.insert(out, { id = id, name = "Bitpanda Crypto Index 5", symbol = "BCI5", type = "index", group = "index" }) end
+      if id == "bci10-uuid" then table.insert(out, { id = id, name = "Bitpanda Crypto Index 10", symbol = "BCI10", type = "index", group = "index" }) end
+      if id == "vision-uuid" then table.insert(out, { id = id, name = "Vision", symbol = "VISION", type = "cryptocoin", group = "token" }) end
+      for _, c in ipairs({ {"b86c7849","ADA"}, {"b86cb91a","BNB"}, {"b86da33d","SOL"}, {"b86c92d3","TRX"}, {"b86c737a","XLM"}, {"b86c17cb","HBAR"}, {"1efc5d2a","SUI"} }) do
+        if id == c[1] then table.insert(out, { id = id, name = c[2] .. " (Bestandteil)", symbol = c[2], type = "cryptocoin", group = "coin" }) end
+      end
       for _, c in ipairs({ {"b86c81e5","DOGE"}, {"b86c1b2a","LINK"}, {"b86c0bbf","LTC"}, {"b86c113a","ETH"}, {"b86c034b","BTC"}, {"b86ccc0b","XRP"} }) do
         if id == c[1] then table.insert(out, { id = id, name = c[2] .. " (Bestandteil)", symbol = c[2], type = "cryptocoin", group = "coin" }) end
       end
@@ -188,6 +232,7 @@ local function fakeApi(url)
       end
       local page2 = { op("op5", "deposit", { fiat("deposit", "INCOMING", "999.00", "2026-07-01T12:00:00.000Z") }) }
       if SCENARIO.withBci5 then for _, o in ipairs(indexOps()) do table.insert(page2, o) end end
+      if SCENARIO.withSavingsPlans then for _, o in ipairs(savingsPlanOps()) do table.insert(page2, o) end end
       if SCENARIO.duplicateIds then
         -- legacy-style data: distinct operations sharing operation_id values of page 1
         table.insert(page2, op("op1", "deposit", { fiat("deposit", "INCOMING", "11.00", "2026-04-01T00:00:00.000Z", { transaction_id = "tx-dup-a" }) }))
@@ -647,6 +692,38 @@ run("T38 fiat account: index legs booked with index names, constituent in purpos
       byName[t.name] = (byName[t.name] or 0) + 1
       sums[t.name] = (sums[t.name] or 0) + t.amount
       if t.name:find("Index%-Kauf") and sample == nil then sample = t.purpose:gsub("\n", " / ") .. " [" .. t.bookingText .. "]" end
+    end
+  end
+  local parts = {}
+  for k, v in pairs(byName) do parts[#parts + 1] = string.format("%s x%d sum=%.2f", k, v, sums[k]) end
+  table.sort(parts)
+  return table.concat(parts, " | ") .. "\n   sample: " .. tostring(sample)
+end)
+
+Connection = function() return { request = function(self, m, url, b, c, headers) return fakeApi(url) end } end
+dofile(EXT)
+run("T39 BCI10 bought only via savings plan (10 constituent trades, fiat legs without index_asset_id): nominal = 50.00", { withSavingsPlans = true }, function()
+  LocalStorage = {}
+  session()
+  local r = RefreshAccount(findAccount(ListAccounts({}), "index"), 0)
+  if type(r) ~= "table" then return "-> " .. tostring(r) end
+  for _, sec in ipairs(r.securities) do
+    return string.format("%s: nominal=%.2f %s amount=%.2f price=%.2f%% | indexNet=%s", sec.name, sec.quantity, tostring(sec.currencyOfQuantity), sec.amount, sec.price, tostring(LocalStorage["indexNet_bci10-uuid"]))
+  end
+  return "no index position"
+end)
+
+run("T40 fiat account: savings plan legs (index and coin) named and attributed, constituent in purpose", { withSavingsPlans = true }, function()
+  LocalStorage = {}
+  session()
+  local r = RefreshAccount(findAccount(ListAccounts({}), "fiat"), 0)
+  if type(r) ~= "table" then return "-> " .. tostring(r) end
+  local byName, sums, sample = {}, {}, nil
+  for _, t in ipairs(r.transactions) do
+    if t.name:find("Sparplan") then
+      byName[t.name] = (byName[t.name] or 0) + 1
+      sums[t.name] = (sums[t.name] or 0) + t.amount
+      if t.name:find("Index 10") and sample == nil then sample = t.purpose:gsub("\n", " / ") .. " [" .. t.bookingText .. "]" end
     end
   end
   local parts = {}
